@@ -1,0 +1,144 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Warm Vintage Gold / Ivory Palette */
+  --background: 43 60% 94%;
+  --foreground: 30 45% 18%;
+
+  --primary: 40 55% 65%;
+  --primary-foreground: 30 45% 12%;
+
+  --secondary: 42 50% 90%;
+  --secondary-foreground: 30 40% 20%;
+
+  --muted: 40 30% 86%;
+  --muted-foreground: 35 20% 45%;
+
+  --accent: 34 60% 38%;
+  --accent-foreground: 42 60% 96%;
+
+  --destructive: 0 70% 55%;
+  --destructive-foreground: 0 0% 98%;
+
+  --border: 38 35% 78%;
+  --input: 40 30% 88%;
+  --ring: 40 55% 60%;
+
+  --radius: 0.75rem;
+
+  --font-display: "Playfair Display", "Georgia", serif;
+  --font-body: "Lora", "Georgia", serif;
+  --font-accent: "Cormorant Garamond", "Georgia", serif;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply antialiased overflow-x-hidden;
+    font-family: var(--font-body);
+    background-color: hsl(43, 60%, 94%);
+    color: hsl(30, 45%, 18%);
+    /* Subtle linen/paper background */
+    background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%238B6914' fill-opacity='0.025'%3E%3Cpath d='M40 40v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-40V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 40v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    color: hsl(30, 45%, 20%);
+    letter-spacing: -0.01em;
+  }
+
+  /* Selection style */
+  ::selection {
+    background: rgba(201, 168, 76, 0.25);
+    color: hsl(30, 45%, 18%);
+  }
+}
+
+@layer utilities {
+  /* Gold text gradient utility */
+  .text-gold {
+    background: linear-gradient(135deg, #7a5c1e 0%, #c9a84c 50%, #7a5c1e 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Aged paper card */
+  .paper-card {
+    background: linear-gradient(160deg, #fffdf5, #fdf6e3, #f9eed6);
+    border: 1px solid rgba(180, 140, 60, 0.2);
+    box-shadow:
+      0 8px 32px rgba(101, 72, 33, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  }
+
+  /* Vintage sepia image */
+  .img-sepia {
+    filter: sepia(20%) contrast(1.05) brightness(0.97);
+  }
+
+  /* Gold border */
+  .border-gold {
+    border-color: rgba(201, 168, 76, 0.4);
+  }
+
+  /* Linen texture */
+  .texture-linen {
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(139, 105, 20, 0.03) 2px,
+        rgba(139, 105, 20, 0.03) 4px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 2px,
+        rgba(139, 105, 20, 0.03) 2px,
+        rgba(139, 105, 20, 0.03) 4px
+      );
+  }
+
+  /* Vignette overlay */
+  .vignette {
+    background: radial-gradient(
+      ellipse at center,
+      transparent 45%,
+      rgba(101, 72, 33, 0.14) 100%
+    );
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(43, 60%, 90%);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 168, 76, 0.45);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(180, 130, 40, 0.65);
+}
